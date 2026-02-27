@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Booking Voucher</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0e4e8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-container {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #a20606;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* A4 Page Styling */
+        .voucher-page {
+            background-color: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Editable element styling */
+        .editable {
+            display: inline-block;
+            min-width: 20px;
+            border-bottom: 1px dashed #ccc;
+            outline: none;
+            padding: 2px;
+        }
+        
+        .editable:focus {
+            background-color: #fcf8e3;
+            border-bottom: 1px solid #a20606;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        
+        }
+
+        .logo-placeholder img {
+            width: 200px !important;
+            height: auto;
+        }
+
+        .company-details {
+            text-align: right;
+        }
+
+        .company-details h1 {
+            margin: 0;
+            font-weight: bold;
+            font-size:  28px;
+            color: #a20606;
+        }
+
+        .company-details .tagline {
+            font-size: 14px;
+            font-style: italic;
+            color: #a20606;
+            margin-bottom: 10px;
+        }
+
+        .company-details .contact {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .reference-box {
+            display: flex;
+            justify-content: space-between;
+            border: 2px solid #a20606;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #ffefea;
+        }
+
+        .ref-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .ref-item strong {
+            display: block;
+            font-size: 12px;
+            color: #a20606;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            background-color: #f0f0f0;
+            padding: 8px 10px;
+            font-weight: bold;
+            font-size: 16px;
+            border-left: 4px solid #333;
+            margin: 20px 0 10px 0;
+            color: #a20606;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 10px;
+            column-gap: 20px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            row-gap: 10px;
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .list-section {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .list-section ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        .footer {
+            display: flex;
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        /* Hide specific elements during PDF generation if needed */
+        .html2pdf__container {
+            border: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="action-container">
+        <button onclick="downloadPDF()">Download as PDF</button>
+    </div>
+
+    <div class="voucher-page" id="voucher">
+        
+        <div class="header">
+            <div class="logo-placeholder">
+                <img src="./Logo JS.png" alt="Travel Logo" style="width:100px; opacity: 0.8;">
+            </div>
+            
+            <div class="company-details">
+                <div class="tagline editable" contenteditable="true">Contact Information:</div>
+                <div class="contact editable" contenteditable="true">India: +91 9899884649</div>
+                <div class="contact editable" contenteditable="true">South Africa: +27 61 061062 | Zambia:+260 972580000</div>
+            </div>
+        </div>
+
+        <div class="reference-box">
+            <div class="ref-item">
+                <strong>BOOKING REFERENCE NO.:</strong>
+                <span class="editable" contenteditable="true">JI-HOTEL-16111152886</span>
+            </div>
+            <div class="ref-item">
+                <strong>DATE OF ISSUE:</strong>
+                <span class="editable" contenteditable="true">30/01/2026</span>
+            </div>
+            <div class="ref-item">
+                <strong>CONFIRMATION NUMBER</strong>
+                <span class="editable" contenteditable="true">265720246</span>
+            </div>
+        </div>
+
+        <div class="section-title">Guest Information</div>
+        <div class="grid-2">
+            <div><strong>LeadGuestName:</strong> <span class="editable" contenteditable="true">Mr. Akash Balakrishna</span></div>
+            <div><strong>Total Guests:</strong> [<span class="editable" contenteditable="true">01</span>] Adults | [<span class="editable" contenteditable="true">0</span>] Children</div>
+            <div><strong>Check-in Date:</strong> <span class="editable" contenteditable="true">01/02/2026 14:00</span></div>
+            <div><strong>Check-out Date:</strong> <span class="editable" contenteditable="true">14/02/2026 11:00</span></div>
+            <div><strong>Total Rooms:</strong> [<span class="editable" contenteditable="true">01</span>]</div>
+            <div><strong>Total Nights:</strong> [<span class="editable" contenteditable="true">13</span>]</div>
+        </div>
+        
+        <div class="checkbox-group" style="margin-top: 10px;">
+            <strong>Room Type:</strong>
+            <label><input type="checkbox"> Queen</label>
+            <label><input type="checkbox"> Suite</label>
+            <label><input type="checkbox" checked> Standard</label>
+            <label><input type="checkbox"> Classic Twin</label>
+        </div>
+
+        <div class="section-title">Hotel Information</div>
+        <div class="grid-2">
+            <div><strong>Hotel Name:</strong> <span class="editable" contenteditable="true">Silverstar Casino</span></div>
+            <div><strong>Contact Number:</strong> <span class="editable" contenteditable="true">+27 11 662 7479</span></div>
+            <div style="grid-column: 1 / 3;"><strong>Address:</strong> <span class="editable" contenteditable="true" style="width: 80%;">R28/N14 Highway, Mogale City, Krugersdrop, 1900, GAU, ZA</span></div>
+            <div><strong>Hotel Email:</strong> <span class="editable" contenteditable="true">info@tsogosun.co.za</span></div>
+        </div>
+
+        <div class="section-title">Booking Details</div>
+        <div class="checkbox-group">
+            <strong>Meal Plan:</strong>
+            <label><input type="checkbox"> Room Only</label>
+            <label><input type="checkbox"> Breakfast</label>
+            <label><input type="checkbox"> Half Board</label>
+            <label><input type="checkbox"> Full Board</label>
+            <label><input type="checkbox"> All Inclusive</label>
+        </div>
+        <div class="checkbox-group" style="margin-top: 10px;">
+            <strong>Transfers Included:</strong>
+            <label><input type="radio" name="transfer"> Yes</label>
+            <label><input type="radio" name="transfer" checked> No</label>
+        </div>
+        <div style="margin-top: 10px; font-size: 14px;">
+            <strong>Amenities:</strong> <span class="editable" contenteditable="true">(AS PER HOTEL POLICY)</span>
+        </div>
+        <div style="margin-top: 10px; font-size: 14px;">
+            <strong>Special Inclusions/Instructions:</strong> <br>
+            <span class="editable" contenteditable="true">Indian Goverment Official</span>
+        </div>
+
+        <div class="section-title">Exclusions</div>
+        <div class="list-section editable" contenteditable="true">
+            a. Local taxes (if payable directly at hotel)<br>
+            b. Personal expenses (laundry, phone, tips, etc.)<br>
+            c. Anything not mentioned under "Inclusions"
+        </div>
+
+        <div class="section-title">Cancellation Policy</div>
+        <div class="list-section editable" contenteditable="true" style="color: red; font-weight: bold;">
+            Non Refundable
+        </div>
+
+        <div class="section-title">Important Notes</div>
+        <div class="list-section">
+            <ul class="editable" contenteditable="true">
+                <li>Valid government ID required at check-in.</li>
+                <li>Early check-in/late check-out subject to availability.</li>
+                <li>All services are as per hotel terms and local conditions.</li>
+                <li>Any disputes are subject to the jurisdiction of the booking origin.</li>
+            </ul>
+        </div>
+
+        <div class="footer editable" contenteditable="true">
+            www.journeyintels.com | info@journeyintels.com | sales@journeyintels.com
+        </div>
+
+    </div>
+
+    <script>
+        function downloadPDF() {
+            // Select the element to be converted
+            const element = document.getElementById('voucher');
+            
+            // Options for html2pdf
+            const opt = {
+                margin:       [0, 0, 0, 0], // Top, Left, Bottom, Right
+                filename:     'Booking_Voucher.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Remove the dashed borders temporarily for a clean print
+            const editables = document.querySelectorAll('.editable');
+            editables.forEach(el => el.style.borderBottom = 'none');
+
+            // Generate the PDF
+            html2pdf().set(opt).from(element).save().then(() => {
+                // Restore the dashed borders after PDF is generated
+                editables.forEach(el => el.style.borderBottom = '1px dashed #ccc');
+            });
+        }
+    </script>
+</body>
+</html>

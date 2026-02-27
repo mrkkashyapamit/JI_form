@@ -1,0 +1,173 @@
+ body {
+            font-family: Arial, sans-serif;
+            background-color: #e0e4e8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .action-container {
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        button:hover {
+            background-color: #218838;
+        }
+
+        /* A4 Page Styling */
+        .voucher-page {
+            background-color: white;
+            width: 210mm;
+            min-height: 297mm;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        /* Editable element styling */
+        .editable {
+            display: inline-block;
+            min-width: 20px;
+            border-bottom: 1px dashed #ccc;
+            outline: none;
+            padding: 2px;
+        }
+        
+        .editable:focus {
+            background-color: #fcf8e3;
+            border-bottom: 1px solid #333;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .logo-placeholder img {
+            width: 150px;
+            height: auto;
+        }
+
+        .company-details {
+            text-align: right;
+        }
+
+        .company-details h1 {
+            margin: 0;
+            font-size: 28px;
+            color: #333;
+        }
+
+        .company-details .tagline {
+            font-size: 14px;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .company-details .contact {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .reference-box {
+            display: flex;
+            justify-content: space-between;
+            border: 2px solid #000;
+            padding: 10px;
+            margin-bottom: 20px;
+            background-color: #fafafa;
+        }
+
+        .ref-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .ref-item strong {
+            display: block;
+            font-size: 12px;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            background-color: #f0f0f0;
+            padding: 8px 10px;
+            font-weight: bold;
+            font-size: 16px;
+            border-left: 4px solid #333;
+            margin: 20px 0 10px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 10px;
+            column-gap: 20px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            row-gap: 10px;
+            font-size: 14px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .list-section {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        .list-section ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #555;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        /* Hide specific elements during PDF generation if needed */
+        .html2pdf__container {
+            border: none !important;
+        }
